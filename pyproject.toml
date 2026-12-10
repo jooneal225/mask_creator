@@ -1,0 +1,26 @@
+[project]
+name = "mask-creator"
+version = "0.1.0"
+description = "Interactive detector mask creator for 12-ID SAXS/WAXS images"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt5>=5.15,<5.16",
+    "pyqtgraph",
+    "h5py>=3.16",
+    # Registers the LZ4 / bitshuffle / blosc HDF5 filters used by the
+    # 12-ID detector files; without it h5py reads fail.
+    "hdf5plugin>=7.1",
+    "numpy",
+    "pillow",
+]
+
+[project.scripts]
+mask-creator = "mask_creator.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mask_creator*"]

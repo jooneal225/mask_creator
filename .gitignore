@@ -13,3 +13,6 @@ dist/
 *.hdf5
 *.tif
 *.tiff
+
+# uv environment
+.venv/

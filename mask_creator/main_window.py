@@ -814,9 +814,9 @@ class MainWindow(QMainWindow):
             return
         pos = self.viewbox.mapSceneToView(scene_pos)
         col, row = pos.x(), pos.y()
-        text = f"x={col:d}  y={row:d}"
-
         r, c = int(math.floor(row)), int(math.floor(col))
+        text = f"x={c:d}  y={r:d}"
+
         if (self._image is not None
                 and 0 <= r < self._image.shape[0] and 0 <= c < self._image.shape[1]):
             text += f"  I={self._image[r, c]:g}"
